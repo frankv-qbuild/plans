@@ -134,7 +134,7 @@ dialog p{margin:8px 0}#list{height:300px;overflow:auto;border:1px solid #C9CDD2;
     if (n > mine && sessionStorage.getItem('qcoreNew') !== String(n)) { sessionStorage.setItem('qcoreNew', n); location.reload(); return; }
   } catch { /* this one is good enough */ }
   for (let i = 1; i <= 6; i++) {
-    try { await import('./editor.js?v=38' + (i > 1 ? '&again=' + i : '')); return; }
+    try { await import('./editor.js?v=39' + (i > 1 ? '&again=' + i : '')); return; }
     catch (x) { e = x; if (!/import|fetch|load/i.test(x.message)) break; await new Promise(ok => setTimeout(ok, 400 * i)); }
   }
   box.className = 'bad'; box.textContent = 'The editor could not load. Check the internet connection, then press F5.'; console.error(e);
